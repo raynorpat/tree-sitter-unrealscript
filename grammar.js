@@ -82,11 +82,75 @@ module.exports = grammar({
       $.preprocessor_directive,
     ),
 
-    // Placeholder rules — filled in by subsequent tasks
-    var_declaration: $ => 'PLACEHOLDER_VAR',
-    const_declaration: $ => 'PLACEHOLDER_CONST',
-    enum_declaration: $ => 'PLACEHOLDER_ENUM',
-    struct_declaration: $ => 'PLACEHOLDER_STRUCT',
+    // Variable declarations
+    var_declaration: $ => seq(
+      kw('var'),
+      optional($.config_group),
+      repeat($._var_modifier),
+      field('type', $._var_type),
+      $.identifier,
+      optional(seq('[', $.integer_literal, ']')),
+      repeat(seq(',', $.identifier, optional(seq('[', $.integer_literal, ']')))),
+      ';',
+    ),
+
+    config_group: $ => seq('(', optional($.identifier), ')'),
+
+    _var_modifier: $ => choice(
+      kw('config'), kw('const'), kw('editconst'), kw('export'),
+      kw('globalconfig'), kw('input'), kw('localized'), kw('native'),
+      kw('private'), kw('protected'), kw('transient'), kw('travel'),
+      kw('editinline'), kw('deprecated'), kw('edfindable'),
+      kw('editinlineuse'), kw('editinlinenotify'),
+    ),
+
+    _var_type: $ => choice(
+      $.dynamic_array_type,
+      $.class_type,
+      $.type_identifier,
+    ),
+
+    dynamic_array_type: $ => seq(
+      kw('array'), '<', repeat($._var_modifier), $._var_type, '>',
+    ),
+
+    class_type: $ => seq(
+      kw('class'), optional(seq('<', $.package_identifier, '>')),
+    ),
+
+    type_identifier: $ => $.package_identifier,
+
+    // Const declarations
+    const_declaration: $ => seq(
+      kw('const'), $.identifier, '=', $._const_value, ';',
+    ),
+
+    _const_value: $ => choice(
+      $.integer_literal,
+      $.float_literal,
+      $.string_literal,
+      $.name_literal,
+      $.boolean_literal,
+      $.none_literal,
+      $.identifier,
+    ),
+
+    // Enum declarations
+    enum_declaration: $ => seq(
+      kw('enum'), field('name', $.identifier),
+      '{', $.identifier, repeat(seq(',', $.identifier)), optional(','), '}',
+      optional(';'),
+    ),
+
+    // Struct declarations
+    struct_declaration: $ => seq(
+      kw('struct'),
+      repeat(choice(kw('native'), kw('export'), kw('transient'))),
+      field('name', $.identifier),
+      optional(seq(kw('extends'), $.package_identifier)),
+      '{', repeat($.var_declaration), '}',
+      optional(';'),
+    ),
     function_declaration: $ => 'PLACEHOLDER_FUNC',
     state_declaration: $ => 'PLACEHOLDER_STATE',
     replication_block: $ => 'PLACEHOLDER_REPL',

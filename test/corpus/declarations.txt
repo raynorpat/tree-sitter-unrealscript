@@ -1,0 +1,192 @@
+========================
+Simple var declaration
+========================
+
+class A extends B;
+
+var int Health;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (var_declaration
+    type: (type_identifier (package_identifier (identifier)))
+    (identifier)))
+
+========================
+Var with group
+========================
+
+class A extends B;
+
+var(Display) string Description;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (var_declaration
+    (config_group (identifier))
+    type: (type_identifier (package_identifier (identifier)))
+    (identifier)))
+
+========================
+Var with modifiers
+========================
+
+class A extends B;
+
+var config bool bEnabled;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (var_declaration
+    type: (type_identifier (package_identifier (identifier)))
+    (identifier)))
+
+========================
+Multiple var names
+========================
+
+class A extends B;
+
+var int X, Y, Z;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (var_declaration
+    type: (type_identifier (package_identifier (identifier)))
+    (identifier)
+    (identifier)
+    (identifier)))
+
+========================
+Static array var
+========================
+
+class A extends B;
+
+var string Items[32];
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (var_declaration
+    type: (type_identifier (package_identifier (identifier)))
+    (identifier)
+    (integer_literal)))
+
+========================
+Dynamic array var
+========================
+
+class A extends B;
+
+var array<int> MyArray;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (var_declaration
+    type: (dynamic_array_type
+      (type_identifier (package_identifier (identifier))))
+    (identifier)))
+
+========================
+Class reference var
+========================
+
+class A extends B;
+
+var class<Actor> SpawnClass;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (var_declaration
+    type: (class_type
+      (package_identifier (identifier)))
+    (identifier)))
+
+========================
+Const declaration
+========================
+
+class A extends B;
+
+const MaxHealth = 100;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (const_declaration
+    (identifier)
+    (integer_literal)))
+
+========================
+Enum declaration
+========================
+
+class A extends B;
+
+enum ETeam { TEAM_Red, TEAM_Blue, TEAM_Green };
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (enum_declaration
+    name: (identifier)
+    (identifier)
+    (identifier)
+    (identifier)))
+
+========================
+Struct declaration
+========================
+
+class A extends B;
+
+struct PointInfo { var vector Location; var rotator Rotation; };
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (struct_declaration
+    name: (identifier)
+    (var_declaration
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))
+    (var_declaration
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))))
