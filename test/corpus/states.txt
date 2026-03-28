@@ -1,0 +1,86 @@
+==================
+Simple state with label and goto
+==================
+
+class A extends B;
+state Idle
+{
+Begin:
+    Sleep(1.0);
+    goto 'Begin';
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (state_declaration
+    name: (identifier)
+    (state_body
+      (label (identifier))
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          (argument_list (float_literal))))
+      (goto_statement (name_literal)))))
+
+==================
+Auto state with extends
+==================
+
+class A extends B;
+auto state MyState extends Idle
+{
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (state_declaration
+    name: (identifier)
+    (identifier)
+    (state_body)))
+
+==================
+State with ignores and functions
+==================
+
+class A extends B;
+state Fighting
+{
+    ignores SeePlayer, HearNoise;
+
+    function Tick(float DeltaTime)
+    {
+    }
+
+Begin:
+    Sleep(1.0);
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (state_declaration
+    name: (identifier)
+    (state_body
+      (ignores_list (identifier) (identifier))
+      (function_declaration
+        name: (identifier)
+        (parameter
+          type: (type_identifier (package_identifier (identifier)))
+          (identifier))
+        (block))
+      (label (identifier))
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          (argument_list (float_literal)))))))

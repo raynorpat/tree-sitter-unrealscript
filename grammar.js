@@ -29,6 +29,7 @@ module.exports = grammar({
   conflicts: $ => [
     [$._expression, $.type_identifier],
     [$.argument_list, $.parenthesized_expression],
+    [$._function_modifier, $.state_declaration],
   ],
 
   rules: {
@@ -156,7 +157,7 @@ module.exports = grammar({
       '{', repeat($.var_declaration), '}',
       optional(';'),
     ),
-    function_declaration: $ => seq(
+    function_declaration: $ => prec.right(seq(
       repeat($._function_modifier),
       $._function_type,
       optional(field('return_type', $._var_type)),
@@ -169,7 +170,7 @@ module.exports = grammar({
         ';',
         seq($.block, optional(';')),
       ),
-    ),
+    )),
 
     _function_type: $ => choice(
       kw('function'),
@@ -372,10 +373,60 @@ module.exports = grammar({
       $._expression,
       ')',
     ),
-    state_declaration: $ => 'PLACEHOLDER_STATE',
-    replication_block: $ => 'PLACEHOLDER_REPL',
-    defaultproperties_block: $ => 'PLACEHOLDER_DEFPROPS',
-    preprocessor_directive: $ => 'PLACEHOLDER_PREPROC',
+    state_declaration: $ => seq(
+      repeat(choice(kw('auto'), kw('simulated'))),
+      kw('state'),
+      optional(seq('(', ')')),
+      field('name', $.identifier),
+      optional(seq(kw('extends'), $.identifier)),
+      $.state_body,
+    ),
+
+    state_body: $ => seq(
+      '{',
+      optional($.ignores_list),
+      repeat($.function_declaration),
+      repeat($._statement),
+      '}',
+    ),
+
+    ignores_list: $ => seq(
+      kw('ignores'), $.identifier, repeat(seq(',', $.identifier)), ';',
+    ),
+
+    replication_block: $ => seq(
+      kw('replication'), '{', repeat($.replication_statement), '}',
+    ),
+
+    replication_statement: $ => seq(
+      choice(kw('reliable'), kw('unreliable')),
+      kw('if'), '(', $._expression, ')',
+      $.identifier, repeat(seq(',', $.identifier)), ';',
+    ),
+
+    defaultproperties_block: $ => seq(
+      kw('defaultproperties'), '{', repeat($.default_property), '}',
+    ),
+
+    default_property: $ => seq(
+      $.identifier,
+      optional(choice(seq('(', $.integer_literal, ')'), seq('[', $.integer_literal, ']'))),
+      '=',
+      $._default_value,
+    ),
+
+    _default_value: $ => choice(
+      $._const_value,
+      $.default_object_block,
+    ),
+
+    default_object_block: $ => seq(
+      kw('begin'), kw('object'),
+      repeat($.default_property),
+      kw('end'), kw('object'),
+    ),
+
+    preprocessor_directive: $ => token(seq('#', ci('exec'), /.*/)),
 
     package_identifier: $ => seq(
       $.identifier,

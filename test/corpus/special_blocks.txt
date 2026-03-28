@@ -1,0 +1,64 @@
+==================
+Replication block
+==================
+
+class A extends B;
+replication
+{
+    reliable if (Role == ROLE_Authority)
+        Health, bHidden;
+    unreliable if (Role == ROLE_Authority)
+        Location;
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (replication_block
+    (replication_statement
+      (binary_expression (identifier) (identifier))
+      (identifier) (identifier))
+    (replication_statement
+      (binary_expression (identifier) (identifier))
+      (identifier))))
+
+==================
+Defaultproperties block
+==================
+
+class A extends B;
+defaultproperties
+{
+    Health=100
+    bHidden=false
+    Description="A thing"
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (defaultproperties_block
+    (default_property (identifier) (integer_literal))
+    (default_property (identifier) (boolean_literal))
+    (default_property (identifier) (string_literal))))
+
+==================
+Preprocessor directive
+==================
+
+class A extends B;
+#exec TEXTURE IMPORT NAME=MyTex FILE=Textures\MyTex.pcx
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (preprocessor_directive))
