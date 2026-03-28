@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "name": "unrealscript",
+    "version": "0.1.0"
+  },
+  "grammars": [
+    {
+      "name": "unrealscript",
+      "scope": "source.unrealscript",
+      "injection-regex": "^unrealscript$",
+      "file-types": ["uc"],
+      "highlights": "queries/highlights.scm"
+    }
+  ]
+}

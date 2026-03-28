@@ -4,3 +4,4 @@ prebuilds/
 *.exp
 *.lib
 *.obj
+*.dll
