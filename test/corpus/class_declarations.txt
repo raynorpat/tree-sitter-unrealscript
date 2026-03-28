@@ -1,0 +1,109 @@
+==================
+Simple class declaration
+==================
+
+class MyClass extends Actor;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier
+      (identifier))))
+
+==================
+Class with expands (UE1 style)
+==================
+
+class MyClass expands Actor;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier
+      (identifier))))
+
+==================
+Class with package identifier
+==================
+
+class MyClass extends Engine.Actor;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier
+      (identifier)
+      (identifier))))
+
+==================
+Class with modifiers
+==================
+
+class MyClass extends Actor
+  native
+  transient
+  config(MyConfig);
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier
+      (identifier))
+    (identifier)))
+
+==================
+Class with within clause
+==================
+
+class MyInfo extends Info
+  within MyOuter;
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier
+      (identifier))
+    (package_identifier
+      (identifier))))
+
+==================
+Line comment
+==================
+
+// This is a comment
+class MyClass extends Actor;
+
+---
+
+(source_file
+  (line_comment)
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier
+      (identifier))))
+
+==================
+Block comment
+==================
+
+/* Block comment */
+class MyClass extends Actor;
+
+---
+
+(source_file
+  (comment)
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier
+      (identifier))))

@@ -1,0 +1,286 @@
+[
+  {
+    "type": "class_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "parent": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "package_identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identifier_list",
+          "named": true
+        },
+        {
+          "type": "package_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "identifier_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "package_identifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "class_declaration",
+          "named": true
+        },
+        {
+          "type": "const_declaration",
+          "named": true
+        },
+        {
+          "type": "defaultproperties_block",
+          "named": true
+        },
+        {
+          "type": "enum_declaration",
+          "named": true
+        },
+        {
+          "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
+          "named": true
+        },
+        {
+          "type": "replication_block",
+          "named": true
+        },
+        {
+          "type": "state_declaration",
+          "named": true
+        },
+        {
+          "type": "struct_declaration",
+          "named": true
+        },
+        {
+          "type": "var_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "(",
+    "named": false
+  },
+  {
+    "type": ")",
+    "named": false
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": ".",
+    "named": false
+  },
+  {
+    "type": ";",
+    "named": false
+  },
+  {
+    "type": "abstract",
+    "named": false
+  },
+  {
+    "type": "class",
+    "named": false
+  },
+  {
+    "type": "collapsecategories",
+    "named": false
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "config",
+    "named": false
+  },
+  {
+    "type": "const_declaration",
+    "named": true
+  },
+  {
+    "type": "defaultproperties_block",
+    "named": true
+  },
+  {
+    "type": "dependson",
+    "named": false
+  },
+  {
+    "type": "dontcollapsecategories",
+    "named": false
+  },
+  {
+    "type": "editinlinenew",
+    "named": false
+  },
+  {
+    "type": "enum_declaration",
+    "named": true
+  },
+  {
+    "type": "expands",
+    "named": false
+  },
+  {
+    "type": "exportstructs",
+    "named": false
+  },
+  {
+    "type": "extends",
+    "named": false
+  },
+  {
+    "type": "function_declaration",
+    "named": true
+  },
+  {
+    "type": "hidecategories",
+    "named": false
+  },
+  {
+    "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "line_comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "native",
+    "named": false
+  },
+  {
+    "type": "nativereplication",
+    "named": false
+  },
+  {
+    "type": "noexport",
+    "named": false
+  },
+  {
+    "type": "noteditinlinenew",
+    "named": false
+  },
+  {
+    "type": "notplaceable",
+    "named": false
+  },
+  {
+    "type": "perobjectconfig",
+    "named": false
+  },
+  {
+    "type": "placeable",
+    "named": false
+  },
+  {
+    "type": "preprocessor_directive",
+    "named": true
+  },
+  {
+    "type": "replication_block",
+    "named": true
+  },
+  {
+    "type": "safereplace",
+    "named": false
+  },
+  {
+    "type": "showcategories",
+    "named": false
+  },
+  {
+    "type": "state_declaration",
+    "named": true
+  },
+  {
+    "type": "struct_declaration",
+    "named": true
+  },
+  {
+    "type": "transient",
+    "named": false
+  },
+  {
+    "type": "var_declaration",
+    "named": true
+  },
+  {
+    "type": "within",
+    "named": false
+  }
+]

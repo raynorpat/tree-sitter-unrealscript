@@ -1,0 +1,144 @@
+/// <reference types="tree-sitter-cli/dsl" />
+// @ts-check
+
+// Case-insensitive keyword helper
+function ci(word) {
+  return new RegExp(
+    word
+      .split('')
+      .map(c => `[${c.toLowerCase()}${c.toUpperCase()}]`)
+      .join('')
+  );
+}
+
+function kw(word) {
+  return alias(ci(word), word);
+}
+
+module.exports = grammar({
+  name: 'unrealscript',
+
+  extras: $ => [
+    /\s/,
+    $.comment,
+    $.line_comment,
+  ],
+
+  word: $ => $.identifier,
+
+  rules: {
+    source_file: $ => seq(
+      $.class_declaration,
+      repeat($._top_level_declaration),
+    ),
+
+    class_declaration: $ => seq(
+      kw('class'),
+      field('name', $.identifier),
+      optional(seq(
+        choice(kw('extends'), kw('expands')),
+        field('parent', $.package_identifier),
+      )),
+      repeat($._class_modifier),
+      ';',
+    ),
+
+    _class_modifier: $ => choice(
+      kw('abstract'),
+      kw('native'),
+      kw('nativereplication'),
+      kw('safereplace'),
+      kw('perobjectconfig'),
+      kw('transient'),
+      kw('noexport'),
+      kw('exportstructs'),
+      kw('collapsecategories'),
+      kw('dontcollapsecategories'),
+      kw('placeable'),
+      kw('notplaceable'),
+      kw('editinlinenew'),
+      kw('noteditinlinenew'),
+      seq(kw('within'), $.package_identifier),
+      seq(kw('dependson'), '(', $.package_identifier, ')'),
+      seq(kw('config'), optional(seq('(', $.identifier, ')'))),
+      seq(kw('hidecategories'), '(', $.identifier_list, ')'),
+      seq(kw('showcategories'), '(', $.identifier_list, ')'),
+    ),
+
+    identifier_list: $ => seq(
+      $.identifier,
+      repeat(seq(',', $.identifier)),
+    ),
+
+    _top_level_declaration: $ => choice(
+      $.var_declaration,
+      $.const_declaration,
+      $.enum_declaration,
+      $.struct_declaration,
+      $.function_declaration,
+      $.state_declaration,
+      $.replication_block,
+      $.defaultproperties_block,
+      $.preprocessor_directive,
+    ),
+
+    // Placeholder rules — filled in by subsequent tasks
+    var_declaration: $ => 'PLACEHOLDER_VAR',
+    const_declaration: $ => 'PLACEHOLDER_CONST',
+    enum_declaration: $ => 'PLACEHOLDER_ENUM',
+    struct_declaration: $ => 'PLACEHOLDER_STRUCT',
+    function_declaration: $ => 'PLACEHOLDER_FUNC',
+    state_declaration: $ => 'PLACEHOLDER_STATE',
+    replication_block: $ => 'PLACEHOLDER_REPL',
+    defaultproperties_block: $ => 'PLACEHOLDER_DEFPROPS',
+    preprocessor_directive: $ => 'PLACEHOLDER_PREPROC',
+
+    package_identifier: $ => seq(
+      $.identifier,
+      optional(seq('.', $.identifier)),
+    ),
+
+    identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
+
+    // Comments
+    comment: $ => token(seq(
+      '/*',
+      /[^*]*\*+([^/*][^*]*\*+)*/,
+      '/',
+    )),
+
+    line_comment: $ => token(seq('//', /.*/)),
+
+    // Literals
+    integer_literal: $ => token(choice(
+      /[0-9]+/,
+      /0[xX][0-9a-fA-F]+/,
+    )),
+
+    float_literal: $ => token(choice(
+      /[0-9]+\.[0-9]*/,
+      /[0-9]*\.[0-9]+/,
+      /[0-9]+[eE][+-]?[0-9]+/,
+      /[0-9]+\.[0-9]*[eE][+-]?[0-9]+/,
+    )),
+
+    string_literal: $ => seq(
+      '"',
+      repeat(choice(
+        /[^"\\]+/,
+        /\\./,
+      )),
+      '"',
+    ),
+
+    name_literal: $ => seq(
+      "'",
+      repeat(/[^']/),
+      "'",
+    ),
+
+    boolean_literal: $ => choice(ci('true'), ci('false')),
+
+    none_literal: $ => ci('none'),
+  },
+});
