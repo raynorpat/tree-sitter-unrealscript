@@ -1,0 +1,282 @@
+==================
+Binary arithmetic with precedence
+==================
+
+class A extends B;
+
+function foo()
+{
+    X = 1 + 2 * 3;
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (binary_expression
+            (integer_literal)
+            (binary_expression
+              (integer_literal)
+              (integer_literal))))))))
+
+==================
+Member access
+==================
+
+class A extends B;
+
+function foo()
+{
+    X = Owner.Health;
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (member_expression
+            (identifier)
+            (identifier)))))))
+
+==================
+Function call
+==================
+
+class A extends B;
+
+function foo()
+{
+    SetTimer(1.0, true);
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          (argument_list
+            (float_literal)
+            (boolean_literal)))))))
+
+==================
+Array indexing
+==================
+
+class A extends B;
+
+function foo()
+{
+    X = Items[0];
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (index_expression
+            (identifier)
+            (integer_literal)))))))
+
+==================
+String concatenation
+==================
+
+class A extends B;
+
+function foo()
+{
+    S = "Hello" $ " " $ "World";
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (binary_expression
+            (binary_expression
+              (string_literal)
+              (string_literal))
+            (string_literal)))))))
+
+==================
+Unary expression
+==================
+
+class A extends B;
+
+function foo()
+{
+    X = -Y;
+    bDone = !bActive;
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (unary_expression
+            (identifier))))
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (unary_expression
+            (identifier)))))))
+
+==================
+Compound assignment
+==================
+
+class A extends B;
+
+function foo()
+{
+    X += 5;
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (integer_literal))))))
+
+==================
+Chained method call
+==================
+
+class A extends B;
+
+function foo()
+{
+    Level.Game.Reset();
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (call_expression
+          function: (member_expression
+            (member_expression
+              (identifier)
+              (identifier))
+            (identifier))
+          (argument_list))))))
+
+==================
+New expression
+==================
+
+class A extends B;
+
+function foo()
+{
+    Obj = new class'MyClass';
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (new_expression
+            (class_reference
+              (package_identifier
+                (identifier)))))))))
+
+==================
+Parenthesized expression
+==================
+
+class A extends B;
+
+function foo()
+{
+    X = (1 + 2) * 3;
+}
+
+---
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (binary_expression
+            (parenthesized_expression
+              (binary_expression
+                (integer_literal)
+                (integer_literal)))
+            (integer_literal)))))))

@@ -26,6 +26,10 @@ module.exports = grammar({
 
   word: $ => $.identifier,
 
+  conflicts: $ => [
+    [$._expression, $.type_identifier],
+  ],
+
   rules: {
     source_file: $ => seq(
       $.class_declaration,
@@ -205,6 +209,15 @@ module.exports = grammar({
     expression_statement: $ => seq($._expression, ';'),
 
     _expression: $ => choice(
+      $.assignment_expression,
+      $.binary_expression,
+      $.unary_expression,
+      $.update_expression,
+      $.call_expression,
+      $.member_expression,
+      $.index_expression,
+      $.new_expression,
+      $.parenthesized_expression,
       $.identifier,
       $.integer_literal,
       $.float_literal,
@@ -212,6 +225,90 @@ module.exports = grammar({
       $.name_literal,
       $.boolean_literal,
       $.none_literal,
+      kw('self'),
+      kw('default'),
+      kw('super'),
+    ),
+
+    assignment_expression: $ => prec.right(1, seq(
+      $._expression,
+      choice('=', '+=', '-=', '*=', '/=', '&=', '|=', '^='),
+      $._expression,
+    )),
+
+    binary_expression: $ => choice(
+      ...[
+        ['||', 2],
+        ['&&', 3],
+        ['|', 4],
+        ['^', 5],
+        ['&', 6],
+        ['==', 7], ['!=', 7], ['~=', 7],
+        ['<', 8], ['>', 8], ['<=', 8], ['>=', 8],
+        ['<<', 9], ['>>', 9], ['>>>', 9],
+        ['$', 10], ['@', 10],
+        ['+', 11], ['-', 11],
+        ['*', 12], ['/', 12], ['%', 12],
+        ['**', 13], ['^^', 13],
+      ].map(([op, prec_val]) =>
+        prec.left(prec_val, seq($._expression, op, $._expression))
+      ),
+    ),
+
+    unary_expression: $ => prec.right(14, seq(
+      choice('-', '!', '~'),
+      $._expression,
+    )),
+
+    update_expression: $ => choice(
+      prec.right(15, seq(choice('++', '--'), $._expression)),
+      prec.left(15, seq($._expression, choice('++', '--'))),
+    ),
+
+    call_expression: $ => prec.left(16, seq(
+      field('function', $._expression),
+      $.argument_list,
+    )),
+
+    argument_list: $ => seq(
+      '(',
+      optional(seq(
+        optional($._expression),
+        repeat(seq(',', optional($._expression))),
+      )),
+      ')',
+    ),
+
+    member_expression: $ => prec.left(16, seq(
+      $._expression,
+      '.',
+      $.identifier,
+    )),
+
+    index_expression: $ => prec.left(16, seq(
+      $._expression,
+      '[',
+      $._expression,
+      ']',
+    )),
+
+    new_expression: $ => prec.right(14, seq(
+      kw('new'),
+      optional(seq('(', optional(seq($._expression, repeat(seq(',', $._expression)))), ')')),
+      choice($.class_reference, $.identifier),
+    )),
+
+    class_reference: $ => seq(
+      kw('class'),
+      "'",
+      $.package_identifier,
+      "'",
+    ),
+
+    parenthesized_expression: $ => seq(
+      '(',
+      $._expression,
+      ')',
     ),
     state_declaration: $ => 'PLACEHOLDER_STATE',
     replication_block: $ => 'PLACEHOLDER_REPL',
