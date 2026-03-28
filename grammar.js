@@ -28,6 +28,7 @@ module.exports = grammar({
 
   conflicts: $ => [
     [$._expression, $.type_identifier],
+    [$.argument_list, $.parenthesized_expression],
   ],
 
   rules: {
@@ -199,10 +200,70 @@ module.exports = grammar({
 
     _statement: $ => choice(
       $.local_declaration,
+      $.if_statement,
+      $.while_statement,
+      $.for_statement,
+      $.do_until_statement,
+      $.foreach_statement,
+      $.switch_statement,
       $.return_statement,
+      $.break_statement,
+      $.continue_statement,
+      $.goto_statement,
+      $.stop_statement,
+      $.assert_statement,
+      $.label,
       $.expression_statement,
       ';',
     ),
+
+    if_statement: $ => prec.right(seq(
+      kw('if'),
+      field('condition', $.parenthesized_expression),
+      field('body', $._statement_or_block),
+      optional(seq(kw('else'), field('alternative', $._statement_or_block))),
+    )),
+
+    _statement_or_block: $ => choice($.block, $._statement),
+
+    while_statement: $ => seq(
+      kw('while'),
+      field('condition', $.parenthesized_expression),
+      field('body', $._statement_or_block),
+    ),
+
+    for_statement: $ => seq(
+      kw('for'), '(',
+      field('init', $._expression), ';',
+      field('condition', $._expression), ';',
+      field('update', $._expression), ')',
+      field('body', $._statement_or_block),
+    ),
+
+    do_until_statement: $ => prec.right(seq(
+      kw('do'), $._statement_or_block,
+      kw('until'), $.parenthesized_expression,
+      optional(';'),
+    )),
+
+    foreach_statement: $ => seq(
+      kw('foreach'), $._expression, $._statement_or_block,
+    ),
+
+    switch_statement: $ => seq(
+      kw('switch'), $.parenthesized_expression,
+      '{', repeat(choice($.case_clause, $.default_clause)), '}',
+    ),
+
+    case_clause: $ => prec.left(seq(kw('case'), $._expression, ':', repeat($._statement))),
+    default_clause: $ => prec.left(seq(kw('default'), ':', repeat($._statement))),
+
+    break_statement: $ => seq(kw('break'), ';'),
+    continue_statement: $ => seq(kw('continue'), ';'),
+    goto_statement: $ => seq(kw('goto'), choice($.identifier, $.name_literal), ';'),
+    stop_statement: $ => seq(kw('stop'), ';'),
+    assert_statement: $ => seq(kw('assert'), $.parenthesized_expression, ';'),
+    label: $ => seq($.identifier, ':'),
 
     return_statement: $ => seq(kw('return'), optional($._expression), ';'),
 
@@ -225,6 +286,7 @@ module.exports = grammar({
       $.name_literal,
       $.boolean_literal,
       $.none_literal,
+      $.class_reference,
       kw('self'),
       kw('default'),
       kw('super'),

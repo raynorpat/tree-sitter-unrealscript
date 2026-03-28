@@ -1,0 +1,223 @@
+================================================================================
+If-else statement with braces
+================================================================================
+
+class A extends B;
+
+function Foo()
+{
+    if (x > 0)
+    {
+        DoSomething();
+    }
+    else
+    {
+        DoOther();
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (if_statement
+        condition: (parenthesized_expression
+          (binary_expression (identifier) (integer_literal)))
+        body: (block
+          (expression_statement (call_expression function: (identifier) (argument_list))))
+        alternative: (block
+          (expression_statement (call_expression function: (identifier) (argument_list))))))))
+
+================================================================================
+While loop
+================================================================================
+
+class A extends B;
+
+function Foo()
+{
+    while (bRunning)
+    {
+        Tick();
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (while_statement
+        condition: (parenthesized_expression (identifier))
+        body: (block
+          (expression_statement (call_expression function: (identifier) (argument_list))))))))
+
+================================================================================
+For loop
+================================================================================
+
+class A extends B;
+
+function Foo()
+{
+    for (i = 0; i < 10; i++)
+    {
+        DoSomething();
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (for_statement
+        init: (assignment_expression (identifier) (integer_literal))
+        condition: (binary_expression (identifier) (integer_literal))
+        update: (update_expression (identifier))
+        body: (block
+          (expression_statement (call_expression function: (identifier) (argument_list))))))))
+
+================================================================================
+Do-until loop
+================================================================================
+
+class A extends B;
+
+function Foo()
+{
+    do
+    {
+        i++;
+    } until (i >= 10);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (do_until_statement
+        (block
+          (expression_statement (update_expression (identifier))))
+        (parenthesized_expression
+          (binary_expression (identifier) (integer_literal)))))))
+
+================================================================================
+Foreach loop
+================================================================================
+
+class A extends B;
+
+function Foo()
+{
+    foreach AllActors(class'Pawn', P)
+    {
+        P.Health = 100;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (foreach_statement
+        (call_expression
+          function: (identifier)
+          (argument_list (class_reference (package_identifier (identifier))) (identifier)))
+        (block
+          (expression_statement
+            (assignment_expression
+              (member_expression (identifier) (identifier))
+              (integer_literal))))))))
+
+================================================================================
+Switch statement with case/default/break
+================================================================================
+
+class A extends B;
+
+function Foo()
+{
+    switch (x)
+    {
+        case 0:
+            DoA();
+            break;
+        case 1:
+            DoB();
+            break;
+        default:
+            DoC();
+            break;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (switch_statement
+        (parenthesized_expression (identifier))
+        (case_clause (integer_literal)
+          (expression_statement (call_expression function: (identifier) (argument_list)))
+          (break_statement))
+        (case_clause (integer_literal)
+          (expression_statement (call_expression function: (identifier) (argument_list)))
+          (break_statement))
+        (default_clause
+          (expression_statement (call_expression function: (identifier) (argument_list)))
+          (break_statement))))))
+
+================================================================================
+Goto and label
+================================================================================
+
+class A extends B;
+
+function Foo()
+{
+    goto Done;
+    Done:
+    return;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (goto_statement (identifier))
+      (label (identifier))
+      (return_statement))))
