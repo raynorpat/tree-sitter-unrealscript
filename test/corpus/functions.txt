@@ -1,0 +1,158 @@
+================================================================================
+Simple function
+================================================================================
+
+class A extends B;
+
+function Tick(float DeltaTime) {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (parameter
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))
+    (block)))
+
+================================================================================
+Function with return type
+================================================================================
+
+class A extends B;
+
+function bool IsAlive() { return true; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    return_type: (type_identifier (package_identifier (identifier)))
+    name: (identifier)
+    (block
+      (return_statement
+        (boolean_literal)))))
+
+================================================================================
+Event function
+================================================================================
+
+class A extends B;
+
+event PostBeginPlay() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block)))
+
+================================================================================
+Function with modifiers
+================================================================================
+
+class A extends B;
+
+static final function int GetMax(int A, int B) {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    return_type: (type_identifier (package_identifier (identifier)))
+    name: (identifier)
+    (parameter
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))
+    (parameter
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))
+    (block)))
+
+================================================================================
+Function with local vars
+================================================================================
+
+class A extends B;
+
+function DoSomething() { local int i; local string Msg; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (block
+      (local_declaration
+        (type_identifier (package_identifier (identifier)))
+        (identifier))
+      (local_declaration
+        (type_identifier (package_identifier (identifier)))
+        (identifier)))))
+
+================================================================================
+Function with optional and out params
+================================================================================
+
+class A extends B;
+
+function Trace(vector End, optional vector Start, optional out vector HitNormal) {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (parameter
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))
+    (parameter
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))
+    (parameter
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))
+    (block)))
+
+================================================================================
+Native function without body
+================================================================================
+
+class A extends B;
+
+native function SetTimer(float Interval, bool bLoop);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    name: (identifier)
+    parent: (package_identifier (identifier)))
+  (function_declaration
+    name: (identifier)
+    (parameter
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))
+    (parameter
+      type: (type_identifier (package_identifier (identifier)))
+      (identifier))))

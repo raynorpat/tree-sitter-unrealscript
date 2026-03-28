@@ -151,7 +151,68 @@ module.exports = grammar({
       '{', repeat($.var_declaration), '}',
       optional(';'),
     ),
-    function_declaration: $ => 'PLACEHOLDER_FUNC',
+    function_declaration: $ => seq(
+      repeat($._function_modifier),
+      $._function_type,
+      optional(field('return_type', $._var_type)),
+      field('name', $.identifier),
+      '(',
+      optional(seq($.parameter, repeat(seq(',', $.parameter)))),
+      ')',
+      choice(
+        $.block,
+        ';',
+        seq($.block, optional(';')),
+      ),
+    ),
+
+    _function_type: $ => choice(
+      kw('function'),
+      kw('event'),
+      kw('delegate'),
+    ),
+
+    _function_modifier: $ => choice(
+      kw('static'), kw('final'), kw('iterator'), kw('latent'),
+      kw('simulated'), kw('singular'), kw('exec'),
+      kw('private'), kw('protected'),
+      seq(kw('native'), optional(seq('(', $.integer_literal, ')'))),
+    ),
+
+    parameter: $ => seq(
+      repeat(choice(kw('optional'), kw('out'), kw('coerce'), kw('skip'))),
+      field('type', $._var_type),
+      $.identifier,
+    ),
+
+    block: $ => seq('{', repeat($._statement), '}'),
+
+    local_declaration: $ => seq(
+      kw('local'), $._var_type, $.identifier,
+      repeat(seq(',', $.identifier)),
+      ';',
+    ),
+
+    _statement: $ => choice(
+      $.local_declaration,
+      $.return_statement,
+      $.expression_statement,
+      ';',
+    ),
+
+    return_statement: $ => seq(kw('return'), optional($._expression), ';'),
+
+    expression_statement: $ => seq($._expression, ';'),
+
+    _expression: $ => choice(
+      $.identifier,
+      $.integer_literal,
+      $.float_literal,
+      $.string_literal,
+      $.name_literal,
+      $.boolean_literal,
+      $.none_literal,
+    ),
     state_declaration: $ => 'PLACEHOLDER_STATE',
     replication_block: $ => 'PLACEHOLDER_REPL',
     defaultproperties_block: $ => 'PLACEHOLDER_DEFPROPS',
@@ -201,8 +262,8 @@ module.exports = grammar({
       "'",
     ),
 
-    boolean_literal: $ => choice(ci('true'), ci('false')),
+    boolean_literal: $ => token(prec(1, choice(ci('true'), ci('false')))),
 
-    none_literal: $ => ci('none'),
+    none_literal: $ => token(prec(1, ci('none'))),
   },
 });
